@@ -204,18 +204,18 @@ up_period = st.text_input("Period / Year", value="FY27")
 up_sector = st.text_input("Sector", value="Auto")
 
 if st.button("Ingest PDF into MongoDB") and uploaded_pdf is not None:
-        with st.spinner("Extracting pages, chunking, and embedding..."):
-            count = ingest_uploaded_pdf(
-                uploaded_pdf,
-                collection,
-                embedder,  # Use the same variable name as your SentenceTransformer model
-                ticker=up_ticker,
-                doc_type=up_doc_type,
-                period=up_period,
-                sector=up_sector,
-            )
-        st.success(f"Ingested {count} chunks from {uploaded_pdf.name}!")
-        st.rerun()
+    with st.spinner("Extracting pages, chunking, and embedding..."):
+        count = ingest_uploaded_pdf(
+            uploaded_pdf,
+            collection,
+            model,
+            ticker=up_ticker,
+            doc_type=up_doc_type,
+            period=up_period,
+            sector=up_sector,
+        )
+    st.success(f"Ingested {count} chunks from {uploaded_pdf.name}!")
+    st.rerun()
 
 selected_doc_type = st.sidebar.selectbox("Document Type", doc_types)
 selected_file = st.sidebar.selectbox("Source File", files)
